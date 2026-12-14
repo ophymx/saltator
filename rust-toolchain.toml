@@ -14,5 +14,5 @@
 # is the floor consumers must clear and is a separate promise. Keep
 # `RUST_PIN` in .github/workflows/ci.yml in lockstep with this.
 [toolchain]
-channel    = "1.98.0"
+channel    = "1.100.1"
 components = ["rustfmt", "clippy"]
