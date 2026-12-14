@@ -27,7 +27,7 @@ env:
   # Keep in lockstep with rust-toolchain.toml, which is what cargo
   # actually obeys here — the action only sets rustup's *default*, and a
   # toolchain file outranks the default.
-  RUST_PIN: "1.98.0"
+  RUST_PIN: "1.100.1"
   # Hardware CRC32c for RocksDB, which checksums every block it writes and
   # verifies every block it reads — so this is on both hot paths.
   #

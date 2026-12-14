@@ -774,10 +774,16 @@ pub async fn start_stub_as() -> StubAs {
             .and_then(|s| s.strip_prefix("Bearer "))
             .map(str::to_owned);
         txns.lock().await.push((txn_id, body, bearer));
-        if fail
+        // `fetch_update` is deprecated on the pinned toolchain in favour of
+        // `try_update`, a rename with the same signature. Not taken while
+        // `rust-version` says 1.85: the new name does not exist there.
+        // Take the rename and drop this allow once the declared floor
+        // has it.
+        #[allow(deprecated)]
+        let armed = fail
             .fetch_update(Ordering::SeqCst, Ordering::SeqCst, |n| n.checked_sub(1))
-            .is_ok()
-        {
+            .is_ok();
+        if armed {
             return (StatusCode::INTERNAL_SERVER_ERROR, "boom").into_response();
         }
         axum::Json(json!({})).into_response()
